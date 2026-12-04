@@ -1,62 +1,62 @@
 {
  "source": {
   "repo": "akreao/vana-client",
-  "branch": "custom",
+  "branch": "develop",
   "path": "docs/re/modlog-gaps.md",
-  "commit": "9813b5fb4dad5362e818b84e4e9764f0f56a490e",
-  "commit_date": "2026-11-23T16:29:16-05:00"
+  "commit": "793f7bcc78bafd417a4ea2eb187f43e26df53b12",
+  "commit_date": "2026-12-03T20:04:21-05:00"
  },
- "tracked": 210,
- "built": 108,
- "percent": 51.4,
+ "tracked": 303,
+ "built": 184,
+ "percent": 60.7,
  "totals": {
-  "done": 97,
-  "unverified": 11,
-  "partial": 14,
-  "open": 88,
+  "done": 142,
+  "unverified": 42,
+  "partial": 15,
+  "open": 104,
   "blocked": 12,
-  "accepted": 4,
-  "excluded": 7
+  "accepted": 8,
+  "excluded": 8
  },
  "closed_earlier": 78,
  "live_backlog": 12,
  "sections": [
   {
    "title": "1. Network, session, lobby and sign-in",
-   "done": 9,
-   "unverified": 1,
-   "partial": 1,
-   "open": 15,
-   "blocked": 0,
-   "accepted": 1,
-   "excluded": 0
-  },
-  {
-   "title": "2. Event VM and cutscenes",
    "done": 11,
    "unverified": 2,
-   "partial": 0,
-   "open": 10,
+   "partial": 2,
+   "open": 12,
    "blocked": 0,
    "accepted": 1,
    "excluded": 1
   },
   {
+   "title": "2. Event VM and cutscenes",
+   "done": 12,
+   "unverified": 3,
+   "partial": 0,
+   "open": 14,
+   "blocked": 0,
+   "accepted": 2,
+   "excluded": 1
+  },
+  {
    "title": "3. Actors, motions and schedulers",
-   "done": 13,
-   "unverified": 1,
+   "done": 14,
+   "unverified": 11,
    "partial": 2,
-   "open": 3,
+   "open": 21,
    "blocked": 1,
-   "accepted": 0,
+   "accepted": 1,
    "excluded": 0
   },
   {
    "title": "4. Effects, lighting and rendering",
-   "done": 21,
-   "unverified": 1,
-   "partial": 1,
-   "open": 5,
+   "done": 26,
+   "unverified": 12,
+   "partial": 3,
+   "open": 30,
    "blocked": 0,
    "accepted": 2,
    "excluded": 0
@@ -66,67 +66,67 @@
    "done": 2,
    "unverified": 0,
    "partial": 1,
-   "open": 2,
+   "open": 3,
    "blocked": 0,
    "accepted": 0,
    "excluded": 0
   },
   {
    "title": "6. HUD, chat log and text",
-   "done": 14,
+   "done": 18,
    "unverified": 1,
-   "partial": 6,
-   "open": 6,
+   "partial": 4,
+   "open": 9,
    "blocked": 1,
-   "accepted": 0,
+   "accepted": 1,
    "excluded": 0
   },
   {
    "title": "7. Menus and windows",
-   "done": 19,
-   "unverified": 4,
+   "done": 35,
+   "unverified": 10,
    "partial": 3,
-   "open": 23,
+   "open": 9,
    "blocked": 1,
-   "accepted": 0,
+   "accepted": 1,
    "excluded": 1
   },
   {
    "title": "8. Map window",
-   "done": 3,
+   "done": 5,
    "unverified": 0,
    "partial": 0,
-   "open": 3,
+   "open": 1,
    "blocked": 0,
    "accepted": 0,
    "excluded": 0
   },
   {
    "title": "9. Mog House",
-   "done": 1,
-   "unverified": 0,
+   "done": 5,
+   "unverified": 1,
    "partial": 0,
-   "open": 6,
+   "open": 1,
    "blocked": 0,
    "accepted": 0,
    "excluded": 0
   },
   {
    "title": "10. Combat and battle",
-   "done": 4,
+   "done": 6,
    "unverified": 0,
    "partial": 0,
-   "open": 4,
+   "open": 2,
    "blocked": 0,
    "accepted": 0,
    "excluded": 0
   },
   {
    "title": "11. Fishing and mini-games",
-   "done": 0,
+   "done": 1,
    "unverified": 0,
    "partial": 0,
-   "open": 3,
+   "open": 2,
    "blocked": 1,
    "accepted": 0,
    "excluded": 0
@@ -163,10 +163,10 @@
   },
   {
    "title": "15. Retail 30261102_0 (the November 2026 update)",
-   "done": 0,
-   "unverified": 1,
+   "done": 7,
+   "unverified": 2,
    "partial": 0,
-   "open": 8,
+   "open": 0,
    "blocked": 0,
    "accepted": 0,
    "excluded": 0
@@ -984,6 +984,20 @@
    "blocked": 12,
    "accepted": 4,
    "excluded": 7
+  },
+  {
+   "date": "2026-12-03T20:04:21-05:00",
+   "commit": "793f7bcc78",
+   "tracked": 303,
+   "built": 184,
+   "percent": 60.7,
+   "done": 142,
+   "unverified": 42,
+   "partial": 15,
+   "open": 104,
+   "blocked": 12,
+   "accepted": 8,
+   "excluded": 8
   }
  ]
 }
