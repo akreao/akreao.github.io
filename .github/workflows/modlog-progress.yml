@@ -1,7 +1,9 @@
 name: MODLOG progress data
 
 # Regenerates vana-client/modlog/data.json from akreao/vana-client's
-# docs/re/modlog-gaps.md (custom branch) and commits it when it changed.
+# docs/re/modlog-gaps.md (develop branch, the fork's default and the base of
+# all work) and commits it when it changed. The chart's earlier points come
+# from the custom branch, where the doc lived before it moved to develop.
 on:
   schedule:
     - cron: "17 */3 * * *"   # every three hours
@@ -30,11 +32,11 @@ jobs:
 
       - name: Fetch the gaps doc's history from vana-client
         run: |
-          git clone --quiet --filter=blob:none --no-checkout --single-branch --branch custom \
+          git clone --quiet --filter=blob:none --no-checkout \
             https://github.com/akreao/vana-client.git vana
 
       - name: Count statuses
-        run: python3 tools/modlog_progress.py vana origin/custom vana-client/modlog/data.json
+        run: python3 tools/modlog_progress.py vana origin/develop vana-client/modlog/data.json origin/custom
 
       - name: Commit if changed
         run: |

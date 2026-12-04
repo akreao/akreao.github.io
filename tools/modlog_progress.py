@@ -2,11 +2,13 @@
 """Count the statuses in vana-client's docs/re/modlog-gaps.md and write the
 progress page's data file.
 
-Usage: modlog_progress.py <vana-client checkout> <ref> <out.json>
+Usage: modlog_progress.py <vana-client checkout> <ref> <out.json> [<earlier-ref>]
 
 The checkout needs the history of <ref> (the workflow fetches the branch with
 full depth); every commit on <ref> that touched the gaps doc becomes one point
-of the history chart.
+of the history chart. <earlier-ref> is a branch the doc lived on before it came
+to <ref>: its commits older than the doc's first commit on <ref> are kept as
+the start of the chart.
 """
 import json
 import re
@@ -135,17 +137,26 @@ def summary(total):
     return tracked, built, round(100 * built / tracked, 1) if tracked else 0.0
 
 
+def doc_log(repo, ref):
+    """(sha, date, unix time) of every first-parent commit on ref that touched the doc, oldest first."""
+    log = git(repo, "log", "--first-parent", "--format=%H %cI %ct", ref, "--", DOC).split("\n")
+    return [(sha, date, int(ct)) for sha, date, ct in (r.split() for r in reversed(log) if r.strip())]
+
+
 def main():
     repo, ref, out = sys.argv[1:4]
+    earlier = sys.argv[4] if len(sys.argv) > 4 else None
     head = git(repo, "rev-parse", ref).strip()
     head_date = git(repo, "log", "-1", "--format=%cI", head).strip()
     sections, total, closed, backlog = parse(git(repo, "show", f"{head}:{DOC}"))
     tracked, built, pct = summary(total)
 
+    commits = doc_log(repo, ref)
+    if earlier and commits:
+        commits = [c for c in doc_log(repo, earlier) if c[2] < commits[0][2]] + commits
+
     history = []
-    log = git(repo, "log", "--first-parent", "--format=%H %cI", ref, "--", DOC).split("\n")
-    for row in reversed([r for r in log if r.strip()]):
-        sha, date = row.split()
+    for sha, date, _ in commits:
         try:
             _, t, _, _ = parse(git(repo, "show", f"{sha}:{DOC}"))
         except subprocess.CalledProcessError:
